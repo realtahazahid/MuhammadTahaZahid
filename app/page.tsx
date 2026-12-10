@@ -8,6 +8,7 @@ import {
   education,
   awards,
   certifications,
+  facts,
 } from "@/data/profile";
 import { Nav, Reveal, RoleTicker, LocalClock, Spotlight } from "@/components/client";
 import type { CSSProperties } from "react";
@@ -104,13 +105,30 @@ export default function Home() {
 
       {/* ───────── ABOUT ───────── */}
       <section id="about">
-        <div className="container about-grid">
-          <Reveal>
-            <p className="eyebrow">About</p>
-            <h2 className="section-title">
-              Systems-first. <em>Product-minded.</em>
-            </h2>
-            <div className="edu-stack">
+        <div className="container">
+          <Reveal className="section-head">
+            <div>
+              <p className="eyebrow">About</p>
+              <h2 className="section-title">
+                Systems-first.<br /> <em>Product-minded.</em>
+              </h2>
+            </div>
+          </Reveal>
+          <div className="about-grid">
+            <Reveal className="about-text">
+              {profile.about.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+              <dl className="facts">
+                {facts.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+            <Reveal delay={0.15} className="edu-stack">
               {education.map((e, i) => (
                 <Spotlight key={e.school} className={`edu-card ${i > 0 ? "small" : ""}`}>
                   <div className="badge">{i === 0 ? "Education" : "Summer School"}</div>
@@ -122,13 +140,8 @@ export default function Home() {
                   </div>
                 </Spotlight>
               ))}
-            </div>
-          </Reveal>
-          <Reveal delay={0.15} className="about-text">
-            {profile.about.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 

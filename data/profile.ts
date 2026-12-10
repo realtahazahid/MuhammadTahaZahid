@@ -33,6 +33,13 @@ export const profile = {
   resume: "",
 };
 
+export const facts = [
+  { label: "Based in", value: "Lahore, Pakistan" },
+  { label: "Focus", value: "System design · Cloud · AI" },
+  { label: "Languages", value: "English · Urdu" },
+  { label: "Open to", value: "Internships & full-time roles" },
+];
+
 export const stats = [
   { value: "1st", label: "Web Hackathon" },
   { value: "3rd", label: "Global PBL 2026 · IoT & Metaverse" },
